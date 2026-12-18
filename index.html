@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Asnes & Co | Revenue Recovery for HVAC Contractors</title>
+<meta name="description" content="Asnes & Co helps Texas HVAC contractors win back revenue from unsold quotes, quiet leads and unpaid invoices. Start with a free revenue audit.">
+<style>
+  :root{
+    --navy:#0F2A44; --bg:#FAF8F4; --accent:#C8642B; --accent-dark:#B0561F;
+    --muted:#52677C; --line:#E4E0D8; --card:#FFFFFF;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:-apple-system,system-ui,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    font-size:18px;line-height:1.6;color:var(--navy);background:var(--bg);-webkit-font-smoothing:antialiased}
+  a{color:inherit}
+  .wrap{max-width:912px;margin:0 auto;padding:0 24px}
+  header{border-bottom:1px solid var(--line)}
+  header .wrap{display:flex;justify-content:space-between;align-items:center;height:72px}
+  .logo{font-weight:700;font-size:17px;text-decoration:none;letter-spacing:-.2px}
+  .nav-link{font-weight:600;font-size:15px;text-decoration:none}
+  .nav-link:hover{color:var(--accent)}
+  section{padding:88px 0;border-bottom:1px solid var(--line)}
+  .eyebrow{font-size:14.4px;font-weight:600;color:var(--muted);letter-spacing:1.6px;text-transform:uppercase;margin-bottom:12px}
+  .hero .eyebrow{text-transform:none;letter-spacing:0;font-size:14px}
+  h1{font-size:53.6px;line-height:1.18;letter-spacing:-1.34px;max-width:580px;margin-bottom:24px}
+  h2{font-size:36px;line-height:1.18;letter-spacing:-.9px;margin-bottom:40px}
+  h3{font-size:19.2px;line-height:1.18;letter-spacing:-.3px;margin-bottom:12px}
+  .lead{font-size:19px;color:#2C4560;max-width:620px;margin-bottom:32px}
+  .btn{display:inline-block;background:var(--accent);color:#fff;font-weight:600;font-size:17px;
+    padding:16px 28px;border-radius:6px;text-decoration:none;border:0;cursor:pointer;font-family:inherit;transition:background .15s}
+  .btn:hover{background:var(--accent-dark)}
+  .hero-actions{display:flex;flex-wrap:wrap;align-items:center;gap:20px}
+  .text-link{font-weight:600;font-size:16px;text-decoration:underline;text-underline-offset:4px}
+  .text-link:hover{color:var(--accent)}
+  .note{font-size:15px;color:var(--muted);margin-top:16px}
+  .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:32px}
+  .col{border-top:2px solid var(--navy);padding-top:28px}
+  .col p{color:#3A5068;font-size:17px}
+  .steps .col{border-top:1px solid var(--line)}
+  .step-num{font-size:13px;font-weight:700;letter-spacing:1.6px;color:var(--muted);margin-bottom:18px}
+  .pilot{background:var(--navy);color:#fff;border-radius:8px;padding:28px 32px;margin-bottom:32px}
+  .pilot h3{color:#fff;margin-bottom:8px}
+  .pilot p{color:#D5DEE8;font-size:17px}
+  .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;align-items:stretch}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:28px;display:flex;flex-direction:column}
+  .card.featured{border:2px solid var(--navy)}
+  .card .label{font-size:14px;font-weight:700;letter-spacing:1.4px;color:var(--muted);text-transform:uppercase;margin-bottom:12px}
+  .price{font-size:38px;font-weight:700;letter-spacing:-1px;line-height:1.1}
+  .price-sub{font-size:15px;color:var(--muted);margin:6px 0 20px}
+  .card p{font-size:16px;color:#3A5068;margin-bottom:18px}
+  .card p.label{font-size:14px;font-weight:700;letter-spacing:1.4px;color:var(--muted);margin-bottom:12px}
+  .card p.price{font-size:38px;font-weight:700;letter-spacing:-1px;line-height:1.1;color:var(--navy);margin-bottom:0}
+  .card p.price-sub{font-size:15px;color:var(--muted);margin:6px 0 20px}
+  .card ul{padding-left:18px;font-size:16px;color:#3A5068;margin-bottom:24px}
+  .card li{margin-bottom:10px}
+  .card .btn{margin-top:auto;text-align:center}
+  .guarantee{font-size:16px;color:var(--muted);margin-top:24px}
+  .form-intro{max-width:580px;color:#2C4560;margin-bottom:28px}
+  form{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:28px;max-width:580px}
+  label{display:block;font-size:15px;font-weight:600;margin-bottom:8px}
+  input,select{width:100%;font-family:inherit;font-size:16px;color:var(--navy);background:var(--bg);
+    border:1px solid #D8D3CA;border-radius:6px;padding:12px 14px;margin-bottom:20px}
+  input:focus,select:focus{outline:2px solid var(--accent);outline-offset:1px}
+  form .btn{width:100%}
+  .hidden{display:none}
+  .form-note{font-size:14px;color:var(--muted);margin-top:12px;text-align:center}
+  .success{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:28px;max-width:580px}
+  .about p{max-width:700px;color:#2C4560}
+  .faq{display:grid;grid-template-columns:1fr 1fr;gap:0 48px}
+  .faq div{border-top:1px solid var(--line);padding:28px 0}
+  .faq h3{font-size:17px;margin-bottom:8px}
+  .faq p{font-size:16px;color:#3A5068}
+  footer{padding:40px 0;font-size:14px;color:var(--muted)}
+  footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+  @media (max-width:760px){
+    body{font-size:17px}
+    section{padding:60px 0}
+    h1{font-size:38px;letter-spacing:-.9px}
+    h2{font-size:28px;margin-bottom:28px}
+    .grid3,.cards,.faq{grid-template-columns:1fr}
+    .grid3{gap:24px}
+    .pilot{padding:24px}
+  }
+</style>
+</head>
+<body id="top">
+
+<header>
+  <div class="wrap">
+    <a class="logo" href="#top">Asnes &amp; Co</a>
+    <a class="nav-link" href="#request-audit">Free Audit</a>
+  </div>
+</header>
+
+<main>
+
+<section class="hero">
+  <div class="wrap">
+    <p class="eyebrow">Texas · Currently serving residential HVAC contractors</p>
+    <h1>Win back revenue your shop already earned.</h1>
+    <p class="lead">Quotes that never closed, leads that went quiet, invoices nobody chased. I set up an AI system that follows up on all three, so you book more jobs and get paid faster without adding office staff.</p>
+    <div class="hero-actions">
+      <a class="btn" href="#request-audit">Find your number: free 15-minute audit</a>
+      <a class="text-link" href="/sample-audit.html" target="_blank" rel="noopener">See a sample</a>
+    </div>
+    <p class="note">One call. You leave knowing how much is sitting in old quotes, quiet leads and unpaid invoices, whether we work together or not.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <p class="eyebrow">The problem</p>
+    <h2>Money leaks out in three places.</h2>
+    <div class="grid3">
+      <div class="col">
+        <h3>Quotes go cold</h3>
+        <p>Your team quotes $8k to $20k replacement systems every week. When a homeowner asks for time to think, nobody calls back.</p>
+      </div>
+      <div class="col">
+        <h3>Leads go quiet</h3>
+        <p>Web forms and voicemails from busy days sit until it's too late. The homeowner already booked someone else.</p>
+      </div>
+      <div class="col">
+        <h3>Invoices sit unpaid</h3>
+        <p>Chasing past-due invoices is the last thing anyone wants to do after a long day of dispatching trucks.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="steps">
+  <div class="wrap">
+    <p class="eyebrow">How it works</p>
+    <h2>Live in two weeks. Your team stays in control.</h2>
+    <div class="grid3">
+      <div class="col">
+        <p class="step-num">STEP 1</p>
+        <h3>Find your number</h3>
+        <p>A 15-minute call and one export. You get back what's sitting in unsold quotes, quiet leads and unpaid invoices.</p>
+      </div>
+      <div class="col">
+        <p class="step-num">STEP 2</p>
+        <h3>I build the system</h3>
+        <p>I connect it to the software, books and email you already use. Nothing new for your team to learn.</p>
+      </div>
+      <div class="col">
+        <p class="step-num">STEP 3</p>
+        <h3>Jobs booked, invoices paid</h3>
+        <p>Every quote, lead and invoice gets a personal follow-up. Your office approves each one in a click and takes the calls that come back.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <p class="eyebrow">Pricing</p>
+    <h2>One flat fee. Paid back or refunded.</h2>
+
+    <div class="pilot">
+      <h3>First 5 Texas companies: $1,500 setup.</h3>
+      <p>Part of my MBA program at UT McCombs is a real-world project on how AI helps small businesses recover revenue. The first 5 companies get the founding price in exchange for sharing results.</p>
+    </div>
+
+    <div class="cards">
+      <div class="card">
+        <p class="label">Revenue Audit</p>
+        <p class="price">Free</p>
+        <p class="price-sub">One 15-minute call</p>
+        <p>A plain-English look at the revenue sitting in your own records.</p>
+        <ul>
+          <li>Dollars in unsold quotes</li>
+          <li>Leads that never got a second touch</li>
+          <li>Past-due invoices and their total</li>
+        </ul>
+        <a class="btn" href="#request-audit">Find my number</a>
+      </div>
+      <div class="card featured">
+        <p class="label">Revenue Recovery System</p>
+        <p class="price">$2,000</p>
+        <p class="price-sub">Flat fee, live in two weeks</p>
+        <p>Follow-up that runs every week, so less revenue slips away.</p>
+        <ul>
+          <li>More replacement quotes closed</li>
+          <li>Quiet leads turned into booked calls</li>
+          <li>Past-due invoices collected</li>
+          <li>Hours back for your office each week</li>
+        </ul>
+      </div>
+      <div class="card">
+        <p class="label">Ongoing</p>
+        <p class="price">$500</p>
+        <p class="price-sub">Per month, optional</p>
+        <p>I keep it tuned and report what it brought in each month.</p>
+        <ul>
+          <li>Monthly report: jobs booked, cash collected</li>
+          <li>New wins added, like review requests</li>
+          <li>Cancel any month</li>
+        </ul>
+      </div>
+    </div>
+
+    <p class="guarantee">Guarantee: if it doesn't bring back at least $10,000 in booked jobs and collected invoices within 60 days, you get your setup fee back.</p>
+  </div>
+</section>
+
+<section id="request-audit">
+  <div class="wrap">
+    <p class="eyebrow">Free revenue audit</p>
+    <h2>Book your audit</h2>
+    <p class="form-intro">Leave your details below. I'll reply within one business day to set up a 15-minute call.</p>
+
+    <form id="auditForm" name="estimate-audit" method="POST" data-netlify="true" netlify-honeypot="bot-field">
+      <input type="hidden" name="form-name" value="estimate-audit">
+      <p class="hidden"><label>Leave this field blank: <input name="bot-field"></label></p>
+
+      <label for="name">Name</label>
+      <input id="name" name="name" type="text" placeholder="Mike Johnson" required autocomplete="name">
+
+      <label for="company">Company name</label>
+      <input id="company" name="company" type="text" placeholder="Johnson Heating &amp; Cooling" required autocomplete="organization">
+
+      <label for="contact">Email or phone number</label>
+      <input id="contact" name="contact" type="text" placeholder="mike@company.com or (512) 555-0199" required>
+
+      <label for="software">Software you use</label>
+      <select id="software" name="software" required>
+        <option value="" disabled selected>Select one</option>
+        <option>ServiceTitan</option>
+        <option>Housecall Pro</option>
+        <option>Jobber</option>
+        <option>Other / Not sure</option>
+      </select>
+
+      <button class="btn" type="submit">Book my free audit</button>
+      <p class="form-note">Takes about 30 seconds. Your information is never shared.</p>
+    </form>
+
+    <div class="success hidden" id="formSuccess" role="status">
+      <h3>Request received</h3>
+      <p>Thanks for reaching out. I'll reply within one business day to set up a time.</p>
+    </div>
+  </div>
+</section>
+
+<section class="about">
+  <div class="wrap">
+    <p class="eyebrow">About</p>
+    <h2>Zach Asnes</h2>
+    <p>I'm Zach Asnes, founder of Asnes &amp; Co in Texas. I've spent my career in enterprise cloud and AI, and I'm an MBA candidate at UT Austin McCombs. I build AI agents and automations for small businesses, starting with residential HVAC contractors.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <p class="eyebrow">FAQ</p>
+    <h2>Common questions</h2>
+    <div class="faq">
+      <div>
+        <h3>Do I need new software?</h3>
+        <p>No. It works with what you already use, like Jobber, Housecall Pro, ServiceTitan, QuickBooks and Gmail. I confirm the fit on the audit call before you pay anything.</p>
+      </div>
+      <div>
+        <h3>Will it message my customers on its own?</h3>
+        <p>No. It drafts, and your office approves every message before it goes out, in your company's name.</p>
+      </div>
+      <div>
+        <h3>Is my customer data safe?</h3>
+        <p>It's used only to run your follow-up, on business AI plans that don't train on your data. I remove my access whenever you ask.</p>
+      </div>
+      <div>
+        <h3>What if it doesn't work?</h3>
+        <p>If it doesn't bring back at least $10,000 in booked jobs and collected invoices within 60 days, you get your setup fee back.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>Asnes &amp; Co · Texas</span>
+    <a href="mailto:zach@asnesco.com">zach@asnesco.com</a>
+    <span>© 2026 Asnes &amp; Co</span>
+  </div>
+</footer>
+
+<script>
+  const form = document.getElementById('auditForm');
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    const data = new URLSearchParams(new FormData(form)).toString();
+    fetch('/', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: data })
+      .then(function (r) {
+        if (!r.ok) throw new Error('Request failed');
+        form.classList.add('hidden');
+        document.getElementById('formSuccess').classList.remove('hidden');
+      })
+      .catch(function () {
+        alert('Something went wrong. Please email zach@asnesco.com.');
+      });
+  });
+</script>
+</body>
+</html>
