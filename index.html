@@ -51,8 +51,8 @@
   .hero-inner{position:relative;flex:1;width:100%;display:flex;flex-direction:column;justify-content:center;padding-top:110px;padding-bottom:32px}
   .hero .tag{color:rgba(255,255,255,.7);margin-bottom:28px;display:flex;gap:18px;flex-wrap:wrap}
   .hero .tag b{color:var(--heat);font-weight:500}
-  .hero h1{font-size:clamp(40px,6.2vw,96px);max-width:15ch}
-  .hero h1 em{font-style:normal;background:linear-gradient(90deg,#9CC7F0,#F3B48D);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .hero h1{font-family:Inter,sans-serif;font-stretch:100%;text-transform:none;font-weight:600;letter-spacing:-.02em;line-height:1.1;font-size:clamp(34px,4.2vw,58px);max-width:18ch}
+  .hero h1 em{font-style:normal;color:rgba(255,255,255,.6)}
   .hero .lead{font-size:clamp(17px,1.4vw,19px);max-width:580px;color:rgba(255,255,255,.82);margin:26px 0 30px}
   .hero-actions{display:flex;gap:14px;flex-wrap:wrap;align-items:center}
   .hero-foot{position:relative;width:100%;border-top:1px solid rgba(255,255,255,.18)}
@@ -68,7 +68,7 @@
   section.block{padding:120px 0;border-top:1px solid var(--line)}
   .sec-head{display:grid;grid-template-columns:200px 1fr;gap:32px;margin-bottom:64px;align-items:start}
   .sec-head .mono{color:var(--muted);padding-top:12px}
-  .sec-head h2{font-size:clamp(34px,4.6vw,64px)}
+  .sec-head h2,h2.calm{font-family:Inter,sans-serif;font-stretch:100%;text-transform:none;font-weight:600;letter-spacing:-.02em;line-height:1.15;font-size:clamp(28px,3vw,42px)}
   .sec-head p{grid-column:2;max-width:620px;color:var(--muted);font-size:18px;margin-top:-8px}
 
   .leaks{border-top:1px solid var(--ink)}
@@ -154,6 +154,7 @@
     .founding{flex-direction:column;align-items:flex-start}
     .form-grid{gap:32px}
   }
+.leak h3,.step h3,.founding h3{font-family:Inter,sans-serif!important;font-stretch:100%!important;text-transform:none!important;font-weight:600!important;letter-spacing:-.01em!important}
 </style>
 </head>
 <body id="top">
@@ -174,10 +175,10 @@
 <section class="hero">
   <div class="wrap hero-inner">
     <p class="tag mono"><span><b>&#9679;</b> AI setup for HVAC contractors</span><span>Texas &middot; 5 founding spots</span></p>
-    <h1 class="wide">Collect what you're owed. <em>Close what you quoted.</em></h1>
-    <p class="lead">I set up AI inside the software you already use. It chases past-due invoices, follows up on unsold quotes and quiet leads, and drafts your office's routine messages. Your team approves each one in a click. No new hires, nothing new to learn.</p>
+    <h1>Follow-up on unpaid invoices and old quotes, <em>done for you.</em></h1>
+    <p class="lead">I set up AI inside the software you already use to follow up on past-due invoices, unsold quotes and quiet leads. Your office approves every message before it goes out.</p>
     <div class="hero-actions">
-      <a class="pill pill-heat" href="#request-audit">Get your free Money Found audit <span class="arrow">&rarr;</span></a>
+      <a class="pill pill-heat" href="#request-audit">Get a free audit <span class="arrow">&rarr;</span></a>
       <a class="pill pill-ghost" href="/sample-audit.html" target="_blank" rel="noopener">See a sample</a>
     </div>
   </div>
@@ -199,8 +200,8 @@
   <div class="wrap">
     <div class="sec-head">
       <span class="mono">01 / What you get</span>
-      <h2 class="wide">Outcomes, not software.</h2>
-      <p>You don't need to learn AI or pick a tool. I set it up, and we measure it in dollars.</p>
+      <h2 class="calm">What you get</h2>
+      <p>You don't need to learn AI or pick a tool. I set it up and report results in dollars.</p>
     </div>
     <div class="leaks">
       <div class="leak"><span class="mono">Cash collected faster</span><h3>Past-due invoices chased</h3><p>Every overdue invoice gets polite, steady follow-up in your company's name. This is usually the first money back, often in week one.</p></div>
@@ -214,8 +215,8 @@
   <div class="wrap">
     <div class="sec-head">
       <span class="mono">02 / Before you pay a dollar</span>
-      <h2 class="wide">I find your money first. Then I prove it.</h2>
-      <p>Most companies charge for this part. I do it free, because the numbers make the case better than I can.</p>
+      <h2 class="calm">Start with a free audit</h2>
+      <p>Before you pay anything, you see what's sitting in your own records.</p>
     </div>
     <div class="steps">
       <div class="step"><span class="mono">Free / Day 0</span><h3>Money Found audit</h3><p>A 15-minute call and two exports. You get back the dollars sitting in past-due invoices, unsold quotes and quiet leads.</p></div>
@@ -229,12 +230,12 @@
   <div class="wrap">
     <div class="sec-head">
       <span class="mono">03 / Pricing</span>
-      <h2 class="wide">5&times; back in 60 days, or it's free.</h2>
+      <h2 class="calm">Pricing</h2>
     </div>
 
     <div class="founding">
       <div>
-        <h3>Founding price: $1,500. Only 5 spots.</h3>
+        <h3>Founding price: $1,500 for the first 5 companies</h3>
         <p>I'm running this as my UT Austin MBA project on AI for small businesses. The first 5 Texas HVAC companies get $500 off setup. After that, it's $2,000.</p>
       </div>
       <a class="pill pill-light" href="#request-audit">See if I qualify <span class="arrow">&rarr;</span></a>
@@ -274,7 +275,7 @@
   <div class="wrap form-grid">
     <div class="intro">
       <span class="mono" style="color:var(--muted)">04 / Free Money Found audit</span>
-      <h2 class="wide" style="font-size:clamp(34px,4.6vw,64px);margin-top:16px">Find out what you're owed.</h2>
+      <h2 class="calm" style="margin-top:16px">Request a free audit</h2>
       <p>Leave your details. I'll reply within one business day to set up a 15-minute call.</p>
       <ul>
         <li><span class="mono">01</span>Dollars sitting in past-due invoices</li>
@@ -329,7 +330,7 @@
   <div class="wrap">
     <div class="sec-head">
       <span class="mono">06 / FAQ</span>
-      <h2 class="wide">Common questions.</h2>
+      <h2 class="calm">Common questions</h2>
     </div>
     <div class="faq">
       <div><h3>Which AI do you use?</h3><p>Whichever fits your business best, like Grok, ChatGPT, Claude or Gemini. You don't have to pick or manage it. I set it up and keep it working.</p></div>
