@@ -161,8 +161,8 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta property="og:title" content="Asnes & Co | Get paid faster on invoices and quotes">
 <meta property="og:description" content="For HVAC companies in Texas. Follow-up on overdue invoices and old quotes, set up for you. Start with a free audit.">
-<meta property="og:image" content="https://asnesco.com/og-image.png">
-<meta property="og:url" content="https://asnesco.com/">
+<meta property="og:image" content="https://www.asnesco.com/og-image.png">
+<meta property="og:url" content="https://www.asnesco.com/">
 <meta name="twitter:card" content="summary_large_image">
 </head>
 <body id="top">
@@ -292,9 +292,11 @@
       </ul>
     </div>
     <div>
-      <form id="auditForm" name="estimate-audit" method="POST" data-netlify="true" netlify-honeypot="bot-field">
-      <input type="hidden" name="form-name" value="estimate-audit">
-      <p class="hidden"><label>Leave this field blank: <input name="bot-field"></label></p>
+      <form id="auditForm" name="estimate-audit" method="POST" action="https://api.web3forms.com/submit">
+      <input type="hidden" name="access_key" value="9969c035-0d9d-4c68-bd69-dc0f8ed1c54a">
+      <input type="hidden" name="subject" value="New free audit request from asnesco.com">
+      <input type="hidden" name="from_name" value="asnesco.com">
+      <input type="checkbox" name="botcheck" class="hidden" style="display:none" tabindex="-1" autocomplete="off">
 
       <label for="name">Name</label>
       <input id="name" name="name" type="text" placeholder="Mike Johnson" required autocomplete="name">
@@ -368,8 +370,7 @@
   const form = document.getElementById('auditForm');
   form.addEventListener('submit', function (e) {
     e.preventDefault();
-    const data = new URLSearchParams(new FormData(form)).toString();
-    fetch('/', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: data })
+    fetch('https://api.web3forms.com/submit', { method: 'POST', headers: { 'Accept': 'application/json' }, body: new FormData(form) })
       .then(function (r) {
         if (!r.ok) throw new Error('Request failed');
         form.classList.add('hidden');
