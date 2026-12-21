@@ -23,8 +23,11 @@
   .wide{font-family:var(--wide);font-stretch:125%;font-weight:800;text-transform:uppercase;letter-spacing:-.01em;line-height:.95}
 
   /* nav */
-  .nav{position:absolute;top:0;left:0;right:0;z-index:5}
-  .nav .wrap{display:flex;align-items:center;justify-content:space-between;height:84px;color:#fff}
+  .nav{position:fixed;top:0;left:0;right:0;z-index:50;transition:background .2s,box-shadow .2s}
+  .nav.scrolled{background:rgba(7,16,28,.92);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:0 1px 0 rgba(255,255,255,.08)}
+  html{scroll-behavior:smooth}
+  section[id]{scroll-margin-top:72px}
+  .nav .wrap{display:flex;align-items:center;justify-content:space-between;height:72px;color:#fff}
   .logo{font-family:var(--wide);font-stretch:112%;font-weight:700;font-size:18px;text-decoration:none;letter-spacing:-.01em}
   .logo span{color:var(--heat)}
   .nav-links{display:flex;gap:28px;align-items:center;font-size:14px}
@@ -109,6 +112,10 @@
   .guarantee{margin-top:28px;display:flex;gap:16px;align-items:center;color:rgba(255,255,255,.85);font-size:16px}
   .guarantee .mono{background:var(--heat);color:#fff;padding:6px 10px;border-radius:6px;white-space:nowrap}
 
+  .checks{list-style:none;margin-top:28px;display:grid;grid-template-columns:1fr 1fr;gap:0 40px;border-top:1px solid var(--line)}
+  .checks li{padding:14px 0 14px 28px;border-bottom:1px solid var(--line);position:relative;font-size:16px}
+  .checks li::before{content:"\2713";position:absolute;left:0;color:var(--heat);font-weight:700}
+  @media (max-width:900px){.checks{grid-template-columns:1fr}}
   /* form */
   .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:start}
   .form-grid .intro p{color:var(--muted);font-size:18px;max-width:440px;margin-top:20px}
@@ -128,10 +135,13 @@
   /* about + faq */
   .about-grid{display:grid;grid-template-columns:200px 1fr;gap:32px}
   .about-grid p{font-size:clamp(20px,2.2vw,28px);line-height:1.4;max-width:860px;font-weight:500;letter-spacing:-.01em}
-  .faq{display:grid;grid-template-columns:1fr 1fr;gap:0 48px;border-top:1px solid var(--ink)}
-  .faq div{padding:28px 0;border-bottom:1px solid var(--line)}
-  .faq h3{font-size:18px;font-weight:600;margin-bottom:8px}
-  .faq p{color:#34465B;font-size:16px}
+  .faq{display:grid;grid-template-columns:1fr 1fr;gap:0 48px;align-items:start;border-top:1px solid var(--ink)}
+  .faq details{border-bottom:1px solid var(--line)}
+  .faq summary{list-style:none;cursor:pointer;padding:20px 32px 20px 0;font-size:18px;font-weight:600;position:relative}
+  .faq summary::-webkit-details-marker{display:none}
+  .faq summary::after{content:"+";position:absolute;right:4px;top:18px;font-family:var(--mono);font-size:20px;color:var(--heat)}
+  .faq details[open] summary::after{content:"\2212"}
+  .faq p{color:#34465B;font-size:16px;padding:0 0 20px}
 
   footer{background:var(--ink);color:#fff;padding:48px 0 32px}
   footer .big{font-size:clamp(28px,3.2vw,44px);line-height:1}
@@ -141,7 +151,14 @@
 
   @media (max-width:900px){
     .wrap{padding:0 22px}
-    .nav-links a:not(.pill){display:none}
+    .nav .wrap{height:56px;padding:0 16px}
+    .logo{font-size:16px}
+    .nav-links{gap:10px;font-size:12.5px}
+    .logo,.nav-links a{white-space:nowrap}
+    .nav-links .pill{padding:0;border:0;font-size:12.5px;font-weight:600;color:var(--heat)!important;gap:4px}
+    .nav-links .pill .arrow{display:none}
+    section[id]{scroll-margin-top:56px}
+    section.block{padding:56px 0}
     .hero-inner{justify-content:flex-start;padding-top:120px}
     .hero-foot .wrap{grid-template-columns:1fr 1fr}
     .hero-foot .glass{grid-column:1/-1}
@@ -150,7 +167,6 @@
     .steps,.cards,.form-grid,.faq{grid-template-columns:1fr}
     .step{border-right:0;border-bottom:1px solid var(--line);padding:28px 0!important}
     .step .mono{margin-bottom:20px}
-    section.block{padding:80px 0}
     .founding{flex-direction:column;align-items:flex-start}
     .form-grid{gap:32px}
   }
@@ -173,6 +189,7 @@
     <nav class="nav-links">
       <a href="#how">How it works</a>
       <a href="#pricing">Pricing</a>
+      <a href="#faq">FAQ</a>
       <a class="pill pill-ghost" href="#request-audit">Free review <span class="arrow">&rarr;</span></a>
     </nav>
   </div>
@@ -204,7 +221,7 @@
   </div>
 </section>
 
-<section class="block">
+<section class="block" id="how">
   <div class="wrap">
     <div class="sec-head">
       <span class="mono">01 / What it does</span>
@@ -215,48 +232,21 @@
       <div class="leak"><span class="mono">Finds the money</span><h3>Quotes that went quiet</h3><p>Big quotes from the last year that never closed, biggest first. Like the $9,800 system you quoted in March and never heard back on.</p></div>
       <div class="leak"><span class="mono">Fills the schedule</span><h3>Tune-ups not yet booked</h3><p>Last year's tune-up customers who haven't booked yet. They get a reminder before your schedule fills up.</p></div>
       <div class="leak"><span class="mono">Gets there first</span><h3>Old systems about to fail</h3><p>Customers with systems over 12 years old. We reach them before a breakdown sends them to someone else.</p></div>
-      <div class="leak"><span class="mono">Follows up for you</span><h3>A personal note to each customer</h3><p>Each note has their name and their job. It sounds like your company, using your records and your tech's notes.</p></div>
-      <div class="leak"><span class="mono">You stay in control</span><h3>Nothing goes out without your approval</h3><p>Each note comes ready to check. Your team can change anything, then send it from your own email.</p></div>
-      <div class="leak"><span class="mono">Keeps going</span><h3>Up to three notes, then it waits</h3><p>New customers get added as they go quiet. Every Friday you see who wrote back, what booked and how much.</p></div>
     </div>
-    <p style="margin-top:28px;color:var(--muted)">It only reads your records. It can't change anything in your software.</p>
-  </div>
-</section>
-
-<section class="block">
-  <div class="wrap">
-    <div class="sec-head">
-      <span class="mono">02 / Why not ChatGPT</span>
-      <h2 class="calm">Why not just use ChatGPT?</h2>
-      <p>ChatGPT can write one email if you paste in the details. Getting the job back takes much more than one email. That's the part that slips when the office is busy. Your AI helper does all of it, every week.</p>
-    </div>
-    <div class="steps">
-      <div class="step"><span class="mono">Every week</span><h3>Finds who to contact</h3><p>It goes through your quotes and customer list. Nobody has to dig through old quotes or remember who got a call back.</p></div>
-      <div class="step"><span class="mono">On time</span><h3>Knows when to stop</h3><p>It writes the next note when it's time. It stops after three. It drops anyone who books, writes back or asks you to stop.</p></div>
-      <div class="step"><span class="mono">Every Friday</span><h3>Keeps the score</h3><p>It counts what booked, so you know in dollars if it's working.</p></div>
-    </div>
-  </div>
-</section>
-
-<section class="block" id="how">
-  <div class="wrap">
-    <div class="sec-head">
-      <span class="mono">03 / How to start</span>
-      <h2 class="calm">How to start</h2>
-      <p>You see your own numbers before you decide anything.</p>
-    </div>
-    <div class="steps">
-      <div class="step"><span class="mono">Free / Day 0</span><h3>Free review</h3><p>A 15-minute call and one file from your software. You see how much money is in your old quotes and customer list, who is worth a call back, and what follow-up could book. If there isn't $20,000 worth chasing, we'll tell you.</p></div>
-      <div class="step"><span class="mono">Days 1 to 14</span><h3>Setup</h3><p>We set up your AI helper. Then we show your office how it works in one 30-minute session.</p></div>
-      <div class="step"><span class="mono">Every week after</span><h3>It runs</h3><p>Each week your team gets notes ready to check and send. You get a short report every Friday. The first 90 days are included.</p></div>
-    </div>
+    <ul class="checks">
+      <li>A personal note to each customer, in your company's voice</li>
+      <li>Your office says yes to every note before it sends</li>
+      <li>Up to three notes per customer, then it waits</li>
+      <li>A Friday report: who wrote back, what booked, how much</li>
+    </ul>
+    <p style="margin-top:20px;color:var(--muted)">It only reads your records. It can't change anything in your software.</p>
   </div>
 </section>
 
 <section class="block dark" id="pricing">
   <div class="wrap">
     <div class="sec-head">
-      <span class="mono">04 / Pricing</span>
+      <span class="mono">02 / Pricing</span>
       <h2 class="calm">Pricing</h2>
       <p>Start with a free review. If there's money worth chasing, you get one set price on the call, based on your numbers. You don't pay until you say yes.</p>
     </div>
@@ -294,14 +284,9 @@
 <section class="block" id="request-audit">
   <div class="wrap form-grid">
     <div class="intro">
-      <span class="mono" style="color:var(--muted)">05 / Free review</span>
+      <span class="mono" style="color:var(--muted)">03 / Free review</span>
       <h2 class="calm" style="margin-top:16px">Request a free review</h2>
       <p>Leave your details. We'll write back within one business day to set up a 15-minute call. Your file is used only for your review. If you don't move forward, we delete it.</p>
-      <ul>
-        <li><span class="mono">01</span>How much money is in your quotes and customer list</li>
-        <li><span class="mono">02</span>Who is worth a call back</li>
-        <li><span class="mono">03</span>What follow-up could book</li>
-      </ul>
     </div>
     <div>
       <form id="auditForm" name="estimate-audit" method="POST" action="https://api.web3forms.com/submit">
@@ -342,27 +327,28 @@
 
 <section class="block">
   <div class="wrap about-grid">
-    <span class="mono" style="color:var(--muted);padding-top:8px">06 / About</span>
+    <span class="mono" style="color:var(--muted);padding-top:8px">04 / About</span>
     <div>
       <p><strong>Our mission:</strong> AI should do the boring, repeat work, so people get their time back for the work that matters.</p><p style="margin-top:16px">For an HVAC shop, that means the AI does the chasing and your team does the closing.</p><p style="margin-top:16px">Zach Asnes started Asnes &amp; Co in Texas. He has spent his career putting cloud and AI to work for big companies. Now he sets AI up inside your business and measures the results in dollars.</p>
     </div>
   </div>
 </section>
 
-<section class="block">
+<section class="block" id="faq">
   <div class="wrap">
     <div class="sec-head">
-      <span class="mono">07 / FAQ</span>
+      <span class="mono">05 / FAQ</span>
       <h2 class="calm">Common questions</h2>
     </div>
     <div class="faq">
-      <div><h3>Does it message your customers on its own?</h3><p>No. It writes drafts. Your office says yes to every note before it goes out, from your email, in your company's name.</p></div>
-      <div><h3>What does your office have to do?</h3><p>About 10 minutes a week to check and send, after the first batch. Replies come to your normal inbox. Your team books the job like any other call.</p></div>
-      <div><h3>Do you need new software?</h3><p>No. It works from a simple file of your quotes and customer list from Jobber, Housecall Pro, ServiceTitan or QuickBooks. If you use something else, we'll check on the review call.</p></div>
-      <div><h3>Your software already follows up on quotes. Why this?</h3><p>Most built-in follow-up sends the same note right after the quote. Or it hands your office a list to work. This goes back 3 to 12 months. It writes each note from your records and your tech's notes, and it shows you what booked. If your software already catches everything, the free review will show it.</p></div>
-      <div><h3>What counts toward the guarantee?</h3><p>Jobs from customers on your list who hadn't heard from you for 30 days before we start, and who book after a note goes out. We lock the list on day one. Your office sends the notes within 2 business days.</p></div>
-      <div><h3>Is your customer data safe?</h3><p>It's used only to run your follow-ups. We use business AI plans that don't learn from your data. We remove our access whenever you ask. See the <a href="/privacy">privacy policy</a>.</p></div>
-      <div><h3>Why is the review free?</h3><p>It costs you 15 minutes. If there isn't $20,000 worth chasing, we'll tell you and stop there.</p></div>
+      <details><summary>Why not just use ChatGPT?</summary><p>ChatGPT can write one email if you paste in the details. Getting the job back takes much more. It finds who to contact every week, writes the next note when it's time, stops after three, and counts what booked. That's the part that slips when the office is busy.</p></details>
+      <details><summary>Does it message your customers on its own?</summary><p>No. It writes drafts. Your office says yes to every note before it goes out, from your email, in your company's name.</p></details>
+      <details><summary>What does your office have to do?</summary><p>About 10 minutes a week to check and send, after the first batch. Replies come to your normal inbox. Your team books the job like any other call.</p></details>
+      <details><summary>Do you need new software?</summary><p>No. It works from a simple file of your quotes and customer list from Jobber, Housecall Pro, ServiceTitan or QuickBooks. If you use something else, we'll check on the review call.</p></details>
+      <details><summary>Your software already follows up on quotes. Why this?</summary><p>Most built-in follow-up sends the same note right after the quote. Or it hands your office a list to work. This goes back 3 to 12 months. It writes each note from your records and your tech's notes, and it shows you what booked. If your software already catches everything, the free review will show it.</p></details>
+      <details><summary>What counts toward the guarantee?</summary><p>Jobs from customers on your list who hadn't heard from you for 30 days before we start, and who book after a note goes out. We lock the list on day one. Your office sends the notes within 2 business days.</p></details>
+      <details><summary>Is your customer data safe?</summary><p>It's used only to run your follow-ups. We use business AI plans that don't learn from your data. We remove our access whenever you ask. See the <a href="/privacy">privacy policy</a>.</p></details>
+      <details><summary>Why is the review free?</summary><p>It costs you 15 minutes. If there isn't $20,000 worth chasing, we'll tell you and stop there.</p></details>
     </div>
   </div>
 </section>
@@ -399,5 +385,6 @@
 <script>
 document.querySelectorAll('a[href^="#"]').forEach(function(a){a.addEventListener('click',function(e){var id=a.getAttribute('href');if(id.length<2)return;var t=document.querySelector(id);if(!t)return;e.preventDefault();t.scrollIntoView({behavior:'smooth',block:'start'});history.replaceState(null,'',location.pathname);});});
 </script>
+<script>(function(){var n=document.querySelector('.nav');function f(){n.classList.toggle('scrolled',window.scrollY>40)}window.addEventListener('scroll',f,{passive:true});f()})();</script>
 </body>
 </html>
