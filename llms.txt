@@ -1,0 +1,24 @@
+# Asnes & Co
+
+> Asnes & Co sets up an AI helper for HVAC companies that books more jobs from customers they already have. It reads the company's old quotes and customer list, drafts a personal note to each customer worth contacting, and reports booked jobs every Friday. The office approves every note before it sends from the company's own email.
+
+## What it does
+- Finds quotes that never closed, biggest first.
+- Reminds last year's tune-up customers who haven't booked.
+- Reaches customers with systems over 12 years old before a breakdown.
+- Sends up to three notes per customer, then waits. Stops for anyone who books, replies or asks to stop.
+- Only reads the company's records. It can't change anything in its software.
+
+## How to start
+- Free review: one file from the company's software. It shows how much money is in old quotes and the customer list, and what follow-up could book.
+- Setup takes about two weeks. The first 90 days are included.
+- Guarantee: if jobs from the list don't add up to 5 times the setup fee within 90 days, full refund.
+
+## Links
+- [Home](https://www.asnesco.com/)
+- [Common questions](https://www.asnesco.com/#faq)
+- [Pricing](https://www.asnesco.com/#pricing)
+- [Request a free review](https://www.asnesco.com/#request-audit)
+- [Privacy policy](https://www.asnesco.com/privacy)
+
+Contact: zach@asnesco.com
