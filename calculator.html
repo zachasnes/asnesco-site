@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lost Revenue Calculator for HVAC Companies | Asnes &amp; Co</title>
+<meta name="description" content="Free calculator for HVAC companies: see how much money is sitting in your old quotes and past tune-up customers. Takes 30 seconds.">
+<link rel="canonical" href="https://www.asnesco.com/calculator">
+<meta name="theme-color" content="#0B1626">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Asnes &amp; Co">
+<meta property="og:title" content="How much money is in your old quotes? | Asnes &amp; Co">
+<meta property="og:description" content="Free calculator for HVAC companies: see how much money is sitting in your old quotes and past tune-up customers. Takes 30 seconds.">
+<meta property="og:image" content="https://www.asnesco.com/og-image.png">
+<meta property="og:url" content="https://www.asnesco.com/calculator">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<style>
+  :root{
+    --ink:#0B1626; --ink-2:#13243A; --paper:#F4F1EC; --paper-2:#EAE5DC;
+    --cold:#3B82C4; --heat:#E8743B; --heat-2:#D45F27; --muted:#5B6B7D; --line:#D9D2C5;
+    --wide:"Archivo",system-ui,sans-serif; --body:"Inter",system-ui,sans-serif; --mono:"JetBrains Mono",ui-monospace,monospace;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:var(--body);font-size:17px;line-height:1.6;color:var(--ink);background:var(--paper);-webkit-font-smoothing:antialiased}
+  a{color:inherit}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 32px}
+  .mono{font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+  .wide{font-family:var(--wide);font-stretch:125%;font-weight:800;text-transform:uppercase;letter-spacing:-.01em;line-height:.95}
+
+  /* nav */
+  .nav{position:fixed;top:0;left:0;right:0;z-index:50;transition:background .2s,box-shadow .2s}
+  .nav.scrolled{background:rgba(7,16,28,.92);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:0 1px 0 rgba(255,255,255,.08)}
+  html{scroll-behavior:smooth}
+  section[id]{scroll-margin-top:72px}
+  .nav .wrap{display:flex;align-items:center;justify-content:space-between;height:72px;color:#fff}
+  .logo{font-family:var(--wide);font-stretch:112%;font-weight:700;font-size:18px;text-decoration:none;letter-spacing:-.01em}
+  .logo span{color:var(--heat)}
+  .nav-links{display:flex;gap:28px;align-items:center;font-size:14px}
+  .nav-links a{text-decoration:none;opacity:.85}
+  .nav-links a:hover{opacity:1}
+  .pill{display:inline-flex;align-items:center;gap:10px;border-radius:999px;padding:12px 22px;font-weight:600;font-size:15px;text-decoration:none;border:1px solid transparent;cursor:pointer;font-family:var(--body);transition:transform .15s,background .15s}
+  .pill:hover{transform:translateY(-1px)}
+  .pill-ghost{border-color:rgba(255,255,255,.35);color:#fff;opacity:1!important}
+  .pill-light{background:#fff;color:var(--ink)}
+  .pill-heat{background:var(--heat);color:#fff}
+  .pill-heat:hover{background:var(--heat-2)}
+  .arrow{display:inline-block;transition:transform .15s}
+  .pill:hover .arrow{transform:translateX(3px)}
+
+  /* hero */
+  .hero{position:relative;min-height:100vh;min-height:100svh;color:#fff;overflow:hidden;
+    background:
+      radial-gradient(120% 60% at 50% 115%, rgba(232,116,59,.95) 0%, rgba(232,116,59,.55) 22%, rgba(59,130,196,.35) 45%, rgba(11,22,38,0) 70%),
+      linear-gradient(180deg,#07101C 0%,#0B1626 45%,#12305A 100%);
+    display:flex;flex-direction:column}
+  .hero::before{content:"";position:absolute;inset:0;
+    background-image:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);
+    background-size:96px 96px;mask-image:linear-gradient(180deg,#000 0%,transparent 75%);-webkit-mask-image:linear-gradient(180deg,#000 0%,transparent 75%)}
+  .hero-inner{position:relative;flex:1;width:100%;display:flex;flex-direction:column;justify-content:center;padding-top:110px;padding-bottom:32px}
+  .hero .tag{color:rgba(255,255,255,.7);margin-bottom:28px;display:flex;gap:18px;flex-wrap:wrap}
+  .hero .tag b{color:var(--heat);font-weight:500}
+  .hero h1{font-family:Inter,sans-serif;font-stretch:100%;text-transform:none;font-weight:600;letter-spacing:-.02em;line-height:1.1;font-size:clamp(34px,4.2vw,58px);max-width:18ch}
+  .hero h1 em{font-style:normal;color:rgba(255,255,255,.6)}
+  .hero .lead{font-size:clamp(17px,1.4vw,19px);max-width:580px;color:rgba(255,255,255,.82);margin:26px 0 30px}
+  .hero-actions{display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+  .hero-foot{position:relative;width:100%;border-top:1px solid rgba(255,255,255,.18)}
+  .hero-foot .wrap{display:grid;grid-template-columns:repeat(3,1fr) 1.3fr;gap:24px;padding-top:22px;padding-bottom:28px;align-items:start}
+  .hero-foot .k{color:rgba(255,255,255,.55)}
+  .hero-foot .v{font-family:Inter,sans-serif;font-weight:500;font-size:15px;line-height:1.45;color:rgba(255,255,255,.92);margin-top:4px}
+  .glass{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-radius:16px;padding:18px 20px;text-decoration:none;display:block;transition:background .15s}
+  .glass:hover{background:rgba(255,255,255,.13)}
+  .glass .num{font-family:var(--wide);font-stretch:120%;font-weight:800;font-size:30px;line-height:1}
+  .glass p{font-size:13px;color:rgba(255,255,255,.75);margin-top:6px}
+
+  /* sections */
+  section.block{padding:120px 0;border-top:1px solid var(--line)}
+  .sec-head{display:grid;grid-template-columns:200px 1fr;gap:32px;margin-bottom:64px;align-items:start}
+  .sec-head .mono{color:var(--muted);padding-top:12px}
+  .sec-head h2,h2.calm{font-family:Inter,sans-serif;font-stretch:100%;text-transform:none;font-weight:600;letter-spacing:-.02em;line-height:1.15;font-size:clamp(28px,3vw,42px)}
+  .sec-head p{grid-column:2;max-width:620px;color:var(--muted);font-size:18px;margin-top:-8px}
+
+  .leaks{border-top:1px solid var(--ink)}
+  .leak{display:grid;grid-template-columns:200px 1fr 1.2fr;gap:32px;padding:34px 0;border-bottom:1px solid var(--line);align-items:baseline}
+  .leak .mono{color:var(--heat-2)}
+  .leak h3{font-family:var(--wide);font-stretch:115%;font-weight:700;font-size:clamp(24px,2.6vw,34px);text-transform:uppercase;line-height:1}
+  .leak p{color:#34465B;font-size:17px}
+
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border-top:1px solid var(--ink)}
+  .step{padding:32px 32px 8px 0;border-right:1px solid var(--line)}
+  .step+.step{padding-left:32px}
+  .step:last-child{border-right:0}
+  .step .mono{color:var(--muted);display:block;margin-bottom:56px}
+  .step h3{font-family:var(--wide);font-stretch:112%;font-weight:700;font-size:24px;text-transform:uppercase;line-height:1.05;margin-bottom:14px}
+  .step p{color:#34465B}
+
+  /* pricing */
+  .dark{background:var(--ink);color:#fff;border-top:0}
+  .dark .sec-head .mono,.dark .sec-head p{color:rgba(255,255,255,.6)}
+  .founding{display:flex;justify-content:space-between;align-items:center;gap:24px;border:1px solid rgba(255,255,255,.18);border-radius:16px;padding:22px 26px;margin-bottom:28px;background:linear-gradient(90deg,rgba(232,116,59,.18),rgba(59,130,196,.10))}
+  .founding h3{font-family:var(--wide);font-stretch:115%;font-weight:700;font-size:22px;text-transform:uppercase}
+  .founding p{color:rgba(255,255,255,.75);font-size:15px;max-width:640px;margin-top:4px}
+  .cards{display:grid;grid-template-columns:1fr 1.15fr 1fr;gap:16px}
+  .card{border:1px solid rgba(255,255,255,.16);border-radius:18px;padding:30px;display:flex;flex-direction:column;background:rgba(255,255,255,.03)}
+  .card.featured{background:var(--paper);color:var(--ink);border-color:var(--paper)}
+  .card .mono{color:rgba(255,255,255,.6)}
+  .card.featured .mono{color:var(--heat-2)}
+  .price{font-family:var(--wide);font-stretch:125%;font-weight:800;font-size:56px;line-height:1;margin:18px 0 6px}
+  .price-sub{font-size:14px;color:rgba(255,255,255,.6);margin-bottom:22px}
+  .card.featured .price-sub{color:var(--muted)}
+  .card p.desc{font-size:15px;color:rgba(255,255,255,.8);margin-bottom:20px}
+  .card.featured p.desc{color:#34465B}
+  .card ul{list-style:none;font-size:15px;margin-bottom:28px}
+  .card li{padding:10px 0;border-top:1px solid rgba(255,255,255,.12);display:flex;gap:10px}
+  .card.featured li{border-color:var(--line)}
+  .card li::before{content:"+";font-family:var(--mono);color:var(--heat)}
+  .card .pill{margin-top:auto;justify-content:center}
+  .guarantee{margin-top:28px;display:flex;gap:16px;align-items:center;color:rgba(255,255,255,.85);font-size:16px}
+  .guarantee .mono{background:var(--heat);color:#fff;padding:6px 10px;border-radius:6px;white-space:nowrap}
+
+  .checks{list-style:none;margin-top:28px;display:grid;grid-template-columns:1fr 1fr;gap:0 40px;border-top:1px solid var(--line)}
+  .checks li{padding:14px 0 14px 28px;border-bottom:1px solid var(--line);position:relative;font-size:16px}
+  .checks li::before{content:"\2713";position:absolute;left:0;color:var(--heat);font-weight:700}
+  @media (max-width:900px){.checks{grid-template-columns:1fr}}
+  .calc-link{margin-top:28px;display:flex;justify-content:space-between;align-items:center;gap:16px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px 22px;text-decoration:none;font-size:17px;transition:border-color .15s}
+  .calc-link:hover{border-color:var(--heat)}
+  .calc-link .arrow{color:var(--heat);font-size:20px}
+  /* form */
+  .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:start}
+  .form-grid .intro p{color:var(--muted);font-size:18px;max-width:440px;margin-top:20px}
+  .form-grid .intro ul{list-style:none;margin-top:32px;border-top:1px solid var(--ink)}
+  .form-grid .intro li{padding:14px 0;border-bottom:1px solid var(--line);display:flex;gap:16px;font-size:16px}
+  .form-grid .intro li .mono{color:var(--heat-2);padding-top:3px}
+  form,.success{background:#fff;border:1px solid var(--line);border-radius:18px;padding:32px}
+  label{display:block;font-size:13px;font-weight:600;margin-bottom:8px;font-family:var(--mono);text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+  input,select{width:100%;font-family:var(--body);font-size:16px;color:var(--ink);background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin-bottom:22px}
+  input:focus,select:focus{outline:2px solid var(--heat);outline-offset:1px}
+  form button.btn{width:100%;background:var(--ink);color:#fff;border:0;border-radius:999px;padding:16px;font-size:16px;font-weight:600;font-family:var(--body);cursor:pointer;transition:background .15s}
+  form button.btn:hover{background:var(--heat-2)}
+  .hidden{display:none}
+  .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+  .form-note{font-size:13px;color:var(--muted);margin-top:14px;text-align:center}
+  .success h3{font-family:var(--wide);font-stretch:115%;text-transform:uppercase;margin-bottom:8px}
+
+  /* about + faq */
+  .about-grid{display:grid;grid-template-columns:200px 1fr;gap:32px}
+  .about-grid p{font-size:clamp(20px,2.2vw,28px);line-height:1.4;max-width:860px;font-weight:500;letter-spacing:-.01em}
+  .faq{display:grid;grid-template-columns:1fr 1fr;gap:0 48px;align-items:start;border-top:1px solid var(--ink)}
+  .faq details{border-bottom:1px solid var(--line)}
+  .faq summary{list-style:none;cursor:pointer;padding:20px 32px 20px 0;font-size:18px;font-weight:600;position:relative}
+  .faq summary::-webkit-details-marker{display:none}
+  .faq summary::after{content:"+";position:absolute;right:4px;top:18px;font-family:var(--mono);font-size:20px;color:var(--heat)}
+  .faq details[open] summary::after{content:"\2212"}
+  .faq p{color:#34465B;font-size:16px;padding:0 0 20px}
+
+  footer{background:var(--ink);color:#fff;padding:48px 0 32px}
+  footer .big{font-size:clamp(28px,3.2vw,44px);line-height:1}
+  footer .big span{color:var(--heat)}
+  footer .row{display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px;margin-top:28px;padding-top:22px;border-top:1px solid rgba(255,255,255,.18);color:rgba(255,255,255,.6)}
+  footer a{text-decoration:none}
+
+  @media (max-width:900px){
+    .wrap{padding:0 22px}
+    .nav .wrap{height:56px;padding:0 16px}
+    .logo{font-size:16px}
+    .nav-links{gap:10px;font-size:12.5px}
+    .logo,.nav-links a{white-space:nowrap}
+    .nav-links .pill{padding:0;border:0;font-size:12.5px;font-weight:600;color:var(--heat)!important;gap:4px}
+    .nav-links .pill .arrow{display:none}
+    section[id]{scroll-margin-top:56px}
+    section.block{padding:56px 0}
+    .hero-inner{justify-content:flex-start;padding-top:120px}
+    .hero-foot .wrap{grid-template-columns:1fr 1fr}
+    .hero-foot .glass{grid-column:1/-1}
+    .sec-head,.leak,.about-grid{grid-template-columns:1fr;gap:12px}
+    .sec-head p{grid-column:1;margin-top:0}
+    .steps,.cards,.form-grid,.faq{grid-template-columns:1fr}
+    .step{border-right:0;border-bottom:1px solid var(--line);padding:28px 0!important}
+    .step .mono{margin-bottom:20px}
+    .founding{flex-direction:column;align-items:flex-start}
+    .form-grid{gap:32px}
+  }
+.leak h3,.step h3,.founding h3{font-family:Inter,sans-serif!important;font-stretch:100%!important;text-transform:none!important;font-weight:600!important;letter-spacing:-.01em!important}
+</style>
+<style>
+  .calc-page{padding:120px 0 72px}
+  .calc-head{max-width:720px;margin-bottom:36px}
+  .calc-head h1{font-family:Inter,sans-serif;font-weight:600;letter-spacing:-.02em;line-height:1.15;font-size:clamp(30px,3.6vw,46px);margin:14px 0 12px}
+  .calc-head p{color:var(--muted);font-size:18px}
+  .calc-grid{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:start}
+  .calc-card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:28px}
+  .calc-card h2{font-size:15px;font-family:var(--mono);text-transform:uppercase;letter-spacing:.08em;color:var(--muted);font-weight:500;margin-bottom:18px}
+  .field{margin-bottom:20px}
+  .field label{margin-bottom:6px}
+  .field .hint{font-size:14px;color:var(--muted);margin:-2px 0 8px}
+  .money{position:relative}
+  .money span{position:absolute;left:16px;top:14px;color:var(--muted)}
+  .money input{padding-left:30px}
+  .field input{margin-bottom:0;font-size:18px}
+  .result{background:var(--ink);color:#fff;border-radius:18px;padding:28px;position:sticky;top:88px}
+  .result .k{color:rgba(255,255,255,.6)}
+  .result .big{font-family:var(--wide);font-stretch:120%;font-weight:800;font-size:clamp(40px,5vw,60px);line-height:1;margin:12px 0 6px}
+  .result .range{color:rgba(255,255,255,.75);font-size:16px}
+  .result table{width:100%;border-collapse:collapse;margin:22px 0;font-size:15px}
+  .result td{padding:10px 0;border-top:1px solid rgba(255,255,255,.14)}
+  .result td:last-child{text-align:right;font-weight:600;white-space:nowrap}
+  .result .pill{width:100%;justify-content:center;margin-top:6px}
+  .result .fine{font-size:13px;color:rgba(255,255,255,.6);margin-top:14px}
+  details.how{margin-top:28px;border-top:1px solid var(--ink)}
+  details.how summary{cursor:pointer;padding:18px 0;font-weight:600;font-size:17px}
+  details.how p,details.how li{color:#34465B;font-size:16px}
+  details.how ul{margin:0 0 12px 20px}
+  .rates{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:8px 0 18px}
+  .rates label{font-size:12px}
+  .rates input{margin-bottom:0}
+  .mbar{display:none}
+  @media (max-width:900px){.calc-grid{grid-template-columns:1fr}.result{position:static}.calc-page{padding-top:88px}
+    .mbar{display:flex;position:fixed;left:12px;right:12px;bottom:12px;z-index:40;background:var(--ink);color:#fff;border-radius:14px;padding:14px 18px;justify-content:space-between;align-items:center;text-decoration:none;box-shadow:0 8px 24px rgba(0,0,0,.25);transition:opacity .2s}
+    .mbar.off{opacity:0;pointer-events:none}
+    .mbar b{font-family:var(--wide);font-stretch:120%;font-size:22px}
+    .calc-page{padding-bottom:110px}}
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Lost revenue calculator for HVAC companies","url":"https://www.asnesco.com/calculator","applicationCategory":"BusinessApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"Asnes & Co","url":"https://www.asnesco.com/"}}</script>
+</head>
+<body>
+<header class="nav scrolled">
+  <div class="wrap">
+    <a class="logo" href="/">Asnes <span>&amp;</span> Co</a>
+    <nav class="nav-links">
+      <a href="/#how">How it works</a>
+      <a href="/#pricing">Pricing</a>
+      <a href="/#faq">FAQ</a>
+      <a class="pill pill-ghost" href="/#request-audit">Free review <span class="arrow">&rarr;</span></a>
+    </nav>
+  </div>
+</header>
+<main class="calc-page">
+  <div class="wrap">
+    <div class="calc-head">
+      <span class="mono" style="color:var(--muted)">Free calculator</span>
+      <h1>How much money is in your old quotes?</h1>
+      <p>Type in four numbers. You'll see what follow-up could book from customers you already have.</p>
+    </div>
+    <div class="calc-grid">
+      <div class="calc-card">
+        <h2>Your quotes</h2>
+        <div class="field">
+          <label for="q">Quotes that never closed</label>
+          <p class="hint">From the last 12 months. A guess is fine.</p>
+          <input id="q" type="text" inputmode="numeric" value="150" aria-describedby="q">
+        </div>
+        <div class="field">
+          <label for="v">Average quote size</label>
+          <p class="hint">Repairs and new systems mixed together.</p>
+          <div class="money"><span>$</span><input id="v" type="text" inputmode="numeric" value="8,000"></div>
+        </div>
+        <h2 style="margin-top:28px">Your tune-up customers</h2>
+        <div class="field">
+          <label for="t">Tune-up customers who haven't rebooked</label>
+          <p class="hint">Had a tune-up before, nothing on the schedule now.</p>
+          <input id="t" type="text" inputmode="numeric" value="300">
+        </div>
+        <div class="field">
+          <label for="p">Average tune-up visit</label>
+          <p class="hint">The tune-up plus any repair sold on that visit.</p>
+          <div class="money"><span>$</span><input id="p" type="text" inputmode="numeric" value="250"></div>
+        </div>
+      </div>
+      <div class="result" id="res" aria-live="polite">
+        <span class="mono k">Follow-up could book about</span>
+        <div class="big" id="mid">$0</div>
+        <div class="range" id="range">Likely range: $0 to $0</div>
+        <table>
+          <tr><td id="qLabel">From old quotes</td><td id="qMid">$0</td></tr>
+          <tr><td id="tLabel">From tune-up customers</td><td id="tMid">$0</td></tr>
+          <tr><td>Money sitting in your list</td><td id="pool">$0</td></tr>
+        </table>
+        <a class="pill pill-heat" href="/#request-audit">Check my real numbers <span class="arrow">&rarr;</span></a>
+        <p class="fine">This is an estimate, not a promise. The free review uses your real quotes and customer list.</p>
+      </div>
+    </div>
+    <details class="how">
+      <summary>How we did the math</summary>
+      <p>We assume only a small share of these customers book after a few short notes. Most won't.</p>
+      <ul>
+        <li><b>Old quotes:</b> quotes &times; average size &times; the share that books. We use <span class="rq">5%</span> for the middle number, and <span class="rql">3%</span> to <span class="rqh">8%</span> for the range.</li>
+        <li><b>Tune-up customers:</b> customers &times; average visit &times; the share that rebooks. We use <span class="rt">15%</span> for the middle number, and <span class="rtl">10%</span> to <span class="rth">20%</span> for the range.</li>
+        <li><b>Money sitting in your list</b> is the full value if every one of them booked. Nobody gets all of it.</li>
+      </ul>
+      <p style="margin-bottom:10px">Want to try your own rates?</p>
+      <div class="rates">
+        <div><label for="rq">Quotes that book (%)</label><input id="rq" type="text" inputmode="decimal" value="5"></div>
+        <div><label for="rt">Tune-ups that rebook (%)</label><input id="rt" type="text" inputmode="decimal" value="15"></div>
+        <div style="align-self:end"><button type="button" id="reset" class="pill" style="border:1px solid var(--line);background:#fff">Reset</button></div>
+      </div>
+    </details>
+  </div>
+</main>
+<a class="mbar" id="mbar" href="#res"><span class="mono" style="font-size:11px;color:rgba(255,255,255,.65)">Could book about</span><b id="mbarNum">$0</b></a>
+<footer>
+  <div class="wrap">
+    <div class="big wide">Asnes <span>&amp;</span> Co</div>
+    <div class="row">
+      <span class="mono">Texas &middot; AI setup for service businesses</span>
+      <a class="mono" href="mailto:zach@asnesco.com">zach@asnesco.com</a>
+      <a class="mono" href="/privacy">Privacy</a>
+      <span class="mono">&copy; 2026 Asnes &amp; Co</span>
+    </div>
+  </div>
+</footer>
+<script>
+(function(){
+  var $=function(id){return document.getElementById(id)};
+  function num(el,max){var n=parseFloat(String(el.value).replace(/[^0-9.]/g,''));if(!isFinite(n)||n<0)n=0;return Math.min(n,max)}
+  function fmt(n){return '$'+Math.round(n).toLocaleString('en-US')}
+  function round(n){if(n>=100000)return Math.round(n/1000)*1000;if(n>=10000)return Math.round(n/500)*500;return Math.round(n/100)*100}
+  function commas(el){var raw=el.value.replace(/[^0-9]/g,'');if(raw==='')return;var pos=el.value.length-el.selectionStart;el.value=Number(raw).toLocaleString('en-US');try{var p=Math.max(0,el.value.length-pos);el.setSelectionRange(p,p)}catch(e){}}
+  function calc(){
+    var Q=num($('q'),100000),V=num($('v'),500000),T=num($('t'),1000000),P=num($('p'),20000);
+    var rq=num($('rq'),100)/100,rt=num($('rt'),100)/100;
+    var rqL=rq*0.6,rqH=rq*1.6,rtL=rt*(2/3),rtH=rt*(4/3);
+    var qMid=Q*V*rq,tMid=T*P*rt,mid=qMid+tMid;
+    var low=Q*V*rqL+T*P*rtL,high=Q*V*Math.min(rqH,1)+T*P*Math.min(rtH,1);
+    $('mid').textContent=fmt(round(mid));$('mbarNum').textContent=fmt(round(mid));
+    $('range').textContent='Likely range: '+fmt(round(low))+' to '+fmt(round(high));
+    var jobs=Math.round(Q*rq);
+    $('qLabel').textContent=jobs>0?'From old quotes (about '+jobs+' job'+(jobs===1?'':'s')+')':'From old quotes';
+    $('qMid').textContent=fmt(round(qMid));
+    var visits=Math.round(T*rt);
+    $('tLabel').textContent=visits>0?'From tune-up customers (about '+visits+' visit'+(visits===1?'':'s')+')':'From tune-up customers';
+    $('tMid').textContent=fmt(round(tMid));
+    $('pool').textContent=fmt(Q*V+T*P);
+    var pct=function(x){return (Math.round(x*1000)/10)+'%'};
+    document.querySelector('.rq').textContent=pct(rq);document.querySelector('.rql').textContent=pct(rqL);document.querySelector('.rqh').textContent=pct(Math.min(rqH,1));
+    document.querySelector('.rt').textContent=pct(rt);document.querySelector('.rtl').textContent=pct(rtL);document.querySelector('.rth').textContent=pct(Math.min(rtH,1));
+  }
+  ['q','v','t','p'].forEach(function(id){$(id).addEventListener('input',function(){commas(this);calc()});$(id).addEventListener('focus',function(){this.select()})});
+  ['rq','rt'].forEach(function(id){$(id).addEventListener('input',calc)});
+  $('reset').addEventListener('click',function(){$('rq').value='5';$('rt').value='15';calc()});
+  calc();
+  if('IntersectionObserver' in window){new IntersectionObserver(function(e){$('mbar').classList.toggle('off',e[0].isIntersecting)}).observe($('res'))}
+})();
+</script>
+</body>
+</html>

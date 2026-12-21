@@ -121,6 +121,9 @@
   .checks li{padding:14px 0 14px 28px;border-bottom:1px solid var(--line);position:relative;font-size:16px}
   .checks li::before{content:"\2713";position:absolute;left:0;color:var(--heat);font-weight:700}
   @media (max-width:900px){.checks{grid-template-columns:1fr}}
+  .calc-link{margin-top:28px;display:flex;justify-content:space-between;align-items:center;gap:16px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px 22px;text-decoration:none;font-size:17px;transition:border-color .15s}
+  .calc-link:hover{border-color:var(--heat)}
+  .calc-link .arrow{color:var(--heat);font-size:20px}
   /* form */
   .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:start}
   .form-grid .intro p{color:var(--muted);font-size:18px;max-width:440px;margin-top:20px}
@@ -255,6 +258,7 @@
       <li>A Friday report: who wrote back, what booked, how much</li>
     </ul>
     <p style="margin-top:20px;color:var(--muted)">It only reads your records. It can't change anything in your software.</p>
+    <a class="calc-link" href="/calculator"><span><b>How much is in your list?</b> Try the free calculator. It takes 30 seconds.</span><span class="arrow">&rarr;</span></a>
   </div>
 </section>
 
